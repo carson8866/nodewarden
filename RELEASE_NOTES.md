@@ -31,6 +31,8 @@ Release note writing rules:
 
 ### Improved
 
+2. **Bitwarden global equivalent domains.** Refresh the default domain groups from the current Bitwarden server snapshot so URI matching follows the upstream data. Commit: [306d45e](https://github.com/carson8866/nodewarden/commit/306d45e9c83608135e648611a417bb39b0858a29).
+
 1. **Bitwarden CLI sign-in compatibility.** Accept and persist the client-reported user key ID once, return it in sync metadata, and safely handle concurrent sign-ins. The value is metadata only and is excluded from portable backups; clients can backfill it after restore. Commit: [bf1beaa](https://github.com/carson8866/nodewarden/commit/bf1beaac2b154383b5c8d78c28116e558da24268).
 
 2. **Dependency and build security.** Refresh the dependency lockfile to patched releases and align the build runtime with Node.js 24.22.1. Commit: [0924603](https://github.com/carson8866/nodewarden/commit/0924603972415dd6d9777f5d375d87bb81fafdc9).
@@ -52,6 +54,8 @@ Release note writing rules:
 2. **支持 Windows 原生凭据同步。** 向受支持的 Bitwarden Windows 桌面客户端声明原生凭据同步能力。提交：[29d0876](https://github.com/carson8866/nodewarden/commit/29d087697301846207a70f69d73abbaa6f16a143)。
 
 ### 改进
+
+2. **同步 Bitwarden 全球等效域名。** 根据 Bitwarden 服务端最新数据更新默认域名分组，使网站 URI 匹配规则与上游保持一致。提交：[306d45e](https://github.com/carson8866/nodewarden/commit/306d45e9c83608135e648611a417bb39b0858a29)。
 
 1. **兼容新版 Bitwarden CLI 登录。** 接收并一次性保存客户端提交的用户密钥 ID，在同步数据中返回该信息，并处理多个客户端同时登录的情况。该字段仅为元数据，不会写入可移植备份；恢复后由客户端重新提交。提交：[bf1beaa](https://github.com/carson8866/nodewarden/commit/bf1beaac2b154383b5c8d78c28116e558da24268)。
 
