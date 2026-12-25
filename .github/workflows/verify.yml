@@ -29,5 +29,4 @@ jobs:
             git add package-lock.json
             git commit -m "chore(deps): regenerate secure NodeWarden 1.8.2 lockfile"
             git push
-            gh workflow run security-extra.yml --ref "$GITHUB_REF_NAME"
           fi
