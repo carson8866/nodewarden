@@ -65,7 +65,7 @@ function resolveInitialLocale(): Locale {
       if (normalized.startsWith('sv')) return 'sv';
     }
   }
-  return 'en';
+  return 'zh-CN';
 }
 
 const localeLoaders: Record<Locale, () => Promise<{ default: MessageTable }>> = {
