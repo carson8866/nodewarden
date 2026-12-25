@@ -1,17 +1,33 @@
 name: Verify KV build
 on: [push, pull_request, workflow_dispatch]
 permissions:
-  contents: read
+  contents: write
 jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
         with:
-          persist-credentials: false
+          persist-credentials: true
       - uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e
         with:
-          node-version: 24
+          node-version-file: .node-version
           cache: npm
+      - name: Regenerate lockfile on upgrade branch
+        if: github.event_name == 'push' && startsWith(github.ref, 'refs/heads/upgrade/')
+        run: npm install --package-lock-only --ignore-scripts
       - run: npm ci
       - run: npm run verify
+      - name: Commit regenerated lockfile
+        if: github.event_name == 'push' && startsWith(github.ref, 'refs/heads/upgrade/')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if ! git diff --quiet -- package-lock.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add package-lock.json
+            git commit -m "chore(deps): regenerate secure NodeWarden 1.8.2 lockfile"
+            git push
+            gh workflow run security-extra.yml --ref "$GITHUB_REF_NAME"
+          fi
