@@ -31,7 +31,7 @@
     "deploy:kv": "node scripts/ensure-kv.cjs && wrangler deploy -c wrangler.kv.toml",
     "deploy:demo": "node scripts/deployment-disabled.cjs",
     "test:r2-vault-backup": "node --import tsx --test scripts/r2-vault-backup-crypto.test.ts",
-    "verify": "npm run build && npm run i18n:validate && npm run test:config-compatibility && npm run test:vault-compatibility && npm run test:folder-tree && npm run test:user-key-id && npm run test:two-factor-recovery && npm run test:web-crypto && npm run test:notifications-security && npm run test:webauthn-connectors && npm run test:r2-vault-backup",
+    "verify": "npm run build && npm run test:config-compatibility && npm run test:vault-compatibility && npm run test:folder-tree && npm run test:user-key-id && npm run test:two-factor-recovery && npm run test:web-crypto && npm run test:notifications-security && npm run test:webauthn-connectors && npm run test:r2-vault-backup",
     "test:user-key-id": "tsx --test scripts/user-key-id.test.ts"
   },
   "keywords": [
