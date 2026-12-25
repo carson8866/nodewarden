@@ -173,7 +173,7 @@ function isStaleCipherUpdate(existingUpdatedAt: string, clientRevisionDate: unkn
   // Bitwarden SDK revisions are sometimes rounded to whole seconds. Do not
   // reject an otherwise current edit only because the server has milliseconds.
   const wholeSeconds = typeof clientRevisionDate === 'string'
-    && /^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:Z|[+-]\\d{2}:\\d{2})$/i.test(clientRevisionDate);
+    && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:Z|[+-]\d{2}:\d{2})$/i.test(clientRevisionDate);
   if (wholeSeconds) return Math.floor(existingTs / 1000) * 1000 > clientTs;
   return existingTs > clientTs;
 }
