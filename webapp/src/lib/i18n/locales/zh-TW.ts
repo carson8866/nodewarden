@@ -1446,7 +1446,7 @@ const zhTW: Record<string, string> = {
   "txt_approve_device_login": "批准裝置登入",
   "txt_auth_request_approve_message": "解鎖您裝置上的 Bitwarden，或透過網頁 App 批准。批准前，請確保指紋短語與下面的相符。",
   "txt_fingerprint_phrase": "指紋短語",
-  "txt_ip_address": "IP 位址",,
+  "txt_ip_address": "IP 位址",
   "txt_create_subfolder": "建立子資料夾",
   "txt_nested_folder_help": "使用 / 建立多層目錄，例如 工作/郵件。請先建立父資料夾。重新命名資料夾不會同時重新命名其子資料夾。",
   "txt_approve": "批准",
