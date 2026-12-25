@@ -21,6 +21,54 @@ Release note writing rules:
 7. The English and Chinese versions should match in content and ordering, not be two different summaries.
 -->
 
+# v1.8.2 - Nested Folders and Bitwarden 2026.11 Compatibility
+
+### Added
+
+1. **Nested folders in the Web Vault.** Create subfolders from the sidebar and organize folders with slash-separated paths. The tree can be expanded or collapsed, and existing folders remain intact. Commit: [f78a996](https://github.com/carson8866/nodewarden/commit/f78a9966798b4e691c6cf051bce96c3df771201a).
+
+2. **Windows native credential sync support.** Advertise the Bitwarden Windows native credential synchronization capability to supported desktop clients. Commit: [29d0876](https://github.com/carson8866/nodewarden/commit/29d087697301846207a70f69d73abbaa6f16a143).
+
+### Improved
+
+2. **Bitwarden global equivalent domains.** Refresh the default domain groups from the current Bitwarden server snapshot so URI matching follows the upstream data. Commit: [306d45e](https://github.com/carson8866/nodewarden/commit/306d45e9c83608135e648611a417bb39b0858a29).
+
+1. **Bitwarden CLI sign-in compatibility.** Accept and persist the client-reported user key ID once, return it in sync metadata, and safely handle concurrent sign-ins. The value is metadata only and is excluded from portable backups; clients can backfill it after restore. Commit: [bf1beaa](https://github.com/carson8866/nodewarden/commit/bf1beaac2b154383b5c8d78c28116e558da24268).
+
+2. **Dependency and build security.** Refresh the dependency lockfile to patched releases and align the build runtime with Node.js 24.22.1. Commit: [0924603](https://github.com/carson8866/nodewarden/commit/0924603972415dd6d9777f5d375d87bb81fafdc9).
+
+### Fixed
+
+1. **Saving edits from newer Bitwarden clients.** Treat whole-second cipher revision timestamps correctly so a current edit is not rejected just because the server stores milliseconds. Commit: [68dbed0](https://github.com/carson8866/nodewarden/commit/68dbed06bd803f374e0ec0cbe2321f1d413fbcb4).
+
+2. **Moving items to No Folder.** A full cipher update now clears the previous folder when the client omits the folder field, while partial updates continue to preserve it. Commit: [2006e3a](https://github.com/carson8866/nodewarden/commit/2006e3a225e17c07bd6c53fe1b567b249ba43be3).
+
+3. **Attachment deletion responses.** Return the single response shape expected by the newer Bitwarden SDK so the client updates the item after the server removes an attachment. Commit: [dd9b5b2](https://github.com/carson8866/nodewarden/commit/dd9b5b236a01b8d188e015fed65e845533105301).
+
+---
+
+### 新增
+
+1. **Web 保险库支持多级文件夹。** 可以直接从侧边栏创建子文件夹，并使用斜杠分隔的路径组织目录。文件夹树支持展开和折叠，原有文件夹数据保持不变。提交：[f78a996](https://github.com/carson8866/nodewarden/commit/f78a9966798b4e691c6cf051bce96c3df771201a)。
+
+2. **支持 Windows 原生凭据同步。** 向受支持的 Bitwarden Windows 桌面客户端声明原生凭据同步能力。提交：[29d0876](https://github.com/carson8866/nodewarden/commit/29d087697301846207a70f69d73abbaa6f16a143)。
+
+### 改进
+
+2. **同步 Bitwarden 全球等效域名。** 根据 Bitwarden 服务端最新数据更新默认域名分组，使网站 URI 匹配规则与上游保持一致。提交：[306d45e](https://github.com/carson8866/nodewarden/commit/306d45e9c83608135e648611a417bb39b0858a29)。
+
+1. **兼容新版 Bitwarden CLI 登录。** 接收并一次性保存客户端提交的用户密钥 ID，在同步数据中返回该信息，并处理多个客户端同时登录的情况。该字段仅为元数据，不会写入可移植备份；恢复后由客户端重新提交。提交：[bf1beaa](https://github.com/carson8866/nodewarden/commit/bf1beaac2b154383b5c8d78c28116e558da24268)。
+
+2. **更新依赖与构建安全。** 将依赖锁文件更新到已修复的版本，并统一使用 Node.js 24.22.1 构建。提交：[0924603](https://github.com/carson8866/nodewarden/commit/0924603972415dd6d9777f5d375d87bb81fafdc9)。
+
+### 修复
+
+1. **修复新版客户端保存条目失败。** 正确处理整秒精度的条目修订时间戳，避免服务器毫秒时间造成当前编辑被误判为过期。提交：[68dbed0](https://github.com/carson8866/nodewarden/commit/68dbed06bd803f374e0ec0cbe2321f1d413fbcb4)。
+
+2. **修复条目移动到“无文件夹”后无法保存。** 完整更新时，客户端省略文件夹字段会清除原文件夹；部分更新仍会保留原文件夹。提交：[2006e3a](https://github.com/carson8866/nodewarden/commit/2006e3a225e17c07bd6c53fe1b567b249ba43be3)。
+
+3. **修复删除附件后的客户端提示。** 使用新版 Bitwarden SDK 预期的单一响应格式，确保服务器删除附件后客户端能正确更新条目。提交：[dd9b5b2](https://github.com/carson8866/nodewarden/commit/dd9b5b236a01b8d188e015fed65e845533105301)。
+
 # v1.8.1 - Expanded Generators, Safer Vault Editing, and Client Compatibility
 
 ### Added

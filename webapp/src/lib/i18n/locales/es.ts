@@ -1444,6 +1444,8 @@ const es: Record<string, string> = {
   "txt_auth_request_approve_message": "Desbloquee Bitwarden en su dispositivo o apruebe desde la aplicación web. Antes de aprobar, asegúrese de que la frase de huella coincida con la siguiente.",
   "txt_fingerprint_phrase": "Frase de huella",
   "txt_ip_address": "Dirección IP",
+  "txt_create_subfolder": "Crear subcarpeta",
+  "txt_nested_folder_help": "Use / para anidar carpetas, p. ej. Trabajo/Correo. Cree primero la carpeta principal. Cambiar el nombre de una carpeta no cambia el de sus subcarpetas.",
   "txt_approve": "Aprobar",
   "txt_approving": "Aprobando...",
   "txt_deny": "Denegar",

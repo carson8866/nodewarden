@@ -1504,6 +1504,44 @@ export async function handleGetRevisionDate(request: Request, env: Env, userId: 
   return jsonResponse(timestamp);
 }
 
+// POST /api/accounts/key-management/user-key-id
+// Newer Bitwarden clients record the current user-key identifier after sign-in.
+// This is non-secret client metadata and is deliberately excluded from backups.
+export async function handleSetUserKeyId(request: Request, env: Env, userId: string): Promise<Response> {
+  let body: unknown;
+  try {
+    body = await request.json();
+  } catch {
+    return errorResponse('Invalid JSON', 400);
+  }
+  if (body === null || typeof body !== 'object' || Array.isArray(body)) {
+    return errorResponse('Request body must be a JSON object', 400);
+  }
+  const payload = body as Record<string, unknown>;
+  const userKeyId = payload.userKeyId ?? payload.UserKeyId;
+  if (typeof userKeyId !== 'string' || !/^[0-9a-f]{32}$/.test(userKeyId)) {
+    return errorResponse('userKeyId must be a 32-character lowercase hex string', 400);
+  }
+
+  const storage = new StorageService(env.DB);
+  const user = await storage.getUserById(userId);
+  if (!user) return errorResponse('User not found', 404);
+  if (user.userKeyId === userKeyId) return new Response(null, { status: 200 });
+  if (user.userKeyId) return errorResponse('User key id is already set.', 400);
+
+  if (!(await storage.setUserKeyId(userId, userKeyId))) {
+    // A concurrent client may have won the write-once update with the same id.
+    const currentUser = await storage.getUserById(userId);
+    if (!currentUser) return errorResponse('User not found', 404);
+    if (currentUser.userKeyId === userKeyId) return new Response(null, { status: 200 });
+    return errorResponse('User key id is already set.', 400);
+  }
+
+  // /api/sync is cached by revision date; invalidate that cache after first write.
+  await storage.updateRevisionDate(userId);
+  return new Response(null, { status: 200 });
+}
+
 // POST /api/accounts/verify-password
 export async function handleVerifyPassword(request: Request, env: Env, userId: string): Promise<Response> {
   const storage = new StorageService(env.DB);
